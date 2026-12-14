@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Idelis Pau integration, created from the Gladys JavaScript template.
+- IDEcycle (Pau bike share) stations from the operator's open GBFS feed: one device per station with the bikes available and the free docks, polled at a configurable interval.
+- Scene triggers `station_empty`, `station_bikes_available` and `station_full`, fired on each change.
+- Scene action `get_station_availability` (bikes, free docks, open), and the `station_availability` dashboard widget.
+- `Test the IDEcycle feed` button in the Configuration screen; descriptions and texts in English, French, German and Spanish; the integration is declared cloud-only and for France (`countries: ["FR"]`, Gladys 5.3.0 or later).
+- Cover image drawn for the integration.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1, unchanged).
+
+### Removed
+
+- The template's demo devices (weather station, plug, light, switch, motion sensor, camera), Open-Meteo example driver, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-idelis-pau/commits/main
