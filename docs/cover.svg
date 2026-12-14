@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b5fa5"/>
+  <rect y="400" width="800" height="134" fill="#084a82"/>
+  <circle cx="400" cy="205" r="125" fill="#ffffff" opacity="0.12"/>
+  <!-- bicycle -->
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="300" cy="235" r="55"/>
+    <circle cx="500" cy="235" r="55"/>
+    <path d="M300 235 L360 160 L460 160 L500 235 M360 160 L400 235 L300 235 M400 235 L450 160"/>
+    <path d="M345 140 L385 140 M455 140 L478 120 L498 120"/>
+  </g>
+  <circle cx="400" cy="235" r="9" fill="#f5b700"/>
+  <text x="400" y="355" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff" text-anchor="middle">Idelis Pau</text>
+  <text x="400" y="445" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#f5b700" text-anchor="middle">IDEcycle · Gladys Assistant</text>
+</svg>

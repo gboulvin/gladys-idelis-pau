@@ -3,177 +3,361 @@
   "type": "device",
   "name": "Idelis Pau",
   "description": {
-    "en": "Réseau de Pau",
-    "fr": "Intégration Idelis Pau pour Gladys Assistant.",
-    "de": "Idelis Pau-Integration für Gladys Assistant.",
-    "es": "Integración de Idelis Pau para Gladys Assistant."
+    "en": "Idelis Pau network: IDEcycle bike stations in real time",
+    "fr": "Réseau Idelis de Pau : stations de vélos IDEcycle en temps réel",
+    "de": "Idelis-Netz Pau: IDEcycle-Fahrradstationen in Echtzeit",
+    "es": "Red Idelis de Pau: estaciones de bicis IDEcycle en tiempo real"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-idelis-pau:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-idelis-pau/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["FR"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the open IDEcycle feed (Pau bike share): no account, no API key. Run a scan, then add the stations you want.",
+        "fr": "Lit le flux ouvert IDEcycle (vélos en libre-service de Pau) : pas de compte, pas de clé d'API. Lancez une recherche puis ajoutez les stations voulues.",
+        "de": "Liest den offenen IDEcycle-Feed (Bikesharing Pau): kein Konto, kein API-Schlüssel. Suche starten, dann die gewünschten Stationen hinzufügen.",
+        "es": "Lee el feed abierto de IDEcycle (bicis compartidas de Pau): sin cuenta ni clave API. Inicie una búsqueda y añada las estaciones que quiera."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://transport.data.gouv.fr/datasets/idecycle-velos-en-libre-service-au-standard-gbfs",
+          "label": {
+            "en": "IDEcycle open data",
+            "fr": "Données ouvertes IDEcycle",
+            "de": "IDEcycle Open Data",
+            "es": "Datos abiertos de IDEcycle"
+          }
         }
-      ]
-    },
-    {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often stations are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des stations, en secondes (une minute minimum).",
+        "de": "Wie oft die Stationen gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las estaciones, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "placeholder": {
+        "en": "e.g. 120",
+        "fr": "ex. 120",
+        "de": "z. B. 120",
+        "es": "p. ej. 120"
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_feed",
+      "label": {
+        "en": "Test the IDEcycle feed",
+        "fr": "Tester le flux IDEcycle",
+        "de": "IDEcycle-Feed testen",
+        "es": "Probar el feed de IDEcycle"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "station_empty",
+      "label": {
+        "en": "Station empty",
+        "fr": "Station vide",
+        "de": "Station leer",
+        "es": "Estación vacía"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A station has no bike left.",
+        "fr": "Une station n'a plus aucun vélo.",
+        "de": "An einer Station ist kein Fahrrad mehr.",
+        "es": "Una estación se ha quedado sin bicis."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "station",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la station",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Fahrräder",
+            "es": "Bicis disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Places libres",
+            "de": "Freie Plätze",
+            "es": "Plazas libres"
+          }
+        }
+      ]
+    },
+    {
+      "key": "station_bikes_available",
+      "label": {
+        "en": "Bikes available again",
+        "fr": "Vélos de nouveau disponibles",
+        "de": "Fahrräder wieder verfügbar",
+        "es": "Bicis disponibles de nuevo"
+      },
+      "description": {
+        "en": "An empty station has bikes again.",
+        "fr": "Une station vide a de nouveau des vélos.",
+        "de": "Eine leere Station hat wieder Fahrräder.",
+        "es": "Una estación vacía vuelve a tener bicis."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la station",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Fahrräder",
+            "es": "Bicis disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Places libres",
+            "de": "Freie Plätze",
+            "es": "Plazas libres"
+          }
+        }
+      ]
+    },
+    {
+      "key": "station_full",
+      "label": {
+        "en": "Station full",
+        "fr": "Station pleine",
+        "de": "Station voll",
+        "es": "Estación llena"
+      },
+      "description": {
+        "en": "A station has no free dock left.",
+        "fr": "Une station n'a plus aucune place libre.",
+        "de": "An einer Station ist kein Platz mehr frei.",
+        "es": "Una estación no tiene plazas libres."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la station",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Fahrräder",
+            "es": "Bicis disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Places libres",
+            "de": "Freie Plätze",
+            "es": "Plazas libres"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_station_availability",
+      "label": {
+        "en": "Get station availability",
+        "fr": "Lire la disponibilité d'une station",
+        "de": "Stationsverfügbarkeit lesen",
+        "es": "Leer la disponibilidad de una estación"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Reads a station live: bikes, free docks and whether it is open.",
+        "fr": "Lit une station en direct : vélos, places libres et ouverture.",
+        "de": "Liest eine Station live: Fahrräder, freie Plätze und ob sie offen ist.",
+        "es": "Lee una estación en directo: bicis, plazas libres y si está abierta."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Fahrräder",
+            "es": "Bicis disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Places libres",
+            "de": "Freie Plätze",
+            "es": "Plazas libres"
+          }
+        },
+        {
+          "key": "renting",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Station open",
+            "fr": "Station ouverte",
+            "de": "Station offen",
+            "es": "Estación abierta"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "station_availability",
+      "label": {
+        "en": "Bike station",
+        "fr": "Station de vélos",
+        "de": "Fahrradstation",
+        "es": "Estación de bicis"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live bikes and free docks of an IDEcycle station.",
+        "fr": "Vélos et places libres en direct d'une station IDEcycle.",
+        "de": "Live-Fahrräder und freie Plätze einer IDEcycle-Station.",
+        "es": "Bicis y plazas libres en directo de una estación IDEcycle."
+      },
+      "icon": "map-pin",
+      "settings": [
+        {
+          "key": "station",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          },
+          "required": true
+        }
+      ]
     }
   ]
 }
